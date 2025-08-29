@@ -14,7 +14,7 @@ const Header = () => {
     return (
         <header className="header">
             <Link className="logo" to="/">
-                Trailerji
+                TrailerJi
             </Link>
             <nav>
                 {!token ? (
