@@ -23,16 +23,18 @@ const Login = () => {
     };
 
     return (
-        <form className="auth-form" onSubmit={handleSubmit}>
-            <h2>Sign In</h2>
-            {error && <div className="error">{error}</div>}
-            <input name="username" value={form.username} onChange={handleChange} placeholder="Username" required />
-            <input name="password" value={form.password} onChange={handleChange} type="password" placeholder="Password" required />
-            <button type="submit">Login</button>
-            <p>
-                Don't have an account? <Link to="/register">Sign Up</Link>
-            </p>
-        </form>
+        <div className="auth-wrapper">
+            <form className="auth-form" onSubmit={handleSubmit}>
+                <h2>Sign In</h2>
+                {error && <div className="error">{error}</div>}
+                <input name="username" value={form.username} onChange={handleChange} placeholder="Username" required />
+                <input name="password" value={form.password} onChange={handleChange} type="password" placeholder="Password" required />
+                <button type="submit">Login</button>
+                <p>
+                    Don't have an account? <Link to="/register">Sign Up</Link>
+                </p>
+            </form>
+        </div>
     );
 };
 

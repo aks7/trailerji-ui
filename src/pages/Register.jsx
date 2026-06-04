@@ -23,18 +23,20 @@ const Register = () => {
     };
 
     return (
-        <form className="auth-form" onSubmit={handleSubmit}>
-            <h2>Sign Up</h2>
-            {error && <div className="error">{error}</div>}
-            {success && <div className="success">{success}</div>}
-            <input name="username" value={form.username} onChange={handleChange} placeholder="Username" required minLength={3} />
-            <input name="email" value={form.email} onChange={handleChange} placeholder="Email" required type="email" />
-            <input name="password" value={form.password} onChange={handleChange} type="password" placeholder="Password" required minLength={6} />
-            <button type="submit">Register</button>
-            <p>
-                Already have an account? <Link to="/login">Sign In</Link>
-            </p>
-        </form>
+        <div className="auth-wrapper">
+            <form className="auth-form" onSubmit={handleSubmit}>
+                <h2>Sign Up</h2>
+                {error && <div className="error">{error}</div>}
+                {success && <div className="success">{success}</div>}
+                <input name="username" value={form.username} onChange={handleChange} placeholder="Username" required minLength={3} />
+                <input name="email" value={form.email} onChange={handleChange} placeholder="Email" required type="email" />
+                <input name="password" value={form.password} onChange={handleChange} type="password" placeholder="Password" required minLength={6} />
+                <button type="submit">Register</button>
+                <p>
+                    Already have an account? <Link to="/login">Sign In</Link>
+                </p>
+            </form>
+        </div>
     );
 };
 

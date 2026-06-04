@@ -1,12 +1,13 @@
 import React from "react";
 
-const username = localStorage.getItem("username");
-const Profile = () => (
+const Profile = () => {
+  const username = localStorage.getItem("username");
+  return (
     <div className="profile">
-        <h2>User Profile</h2>
-        <p>Username: {username}</p>
-        {/* Add more user details/favorites here */}
+      <h2>User Profile</h2>
+      <p>Username: {username}</p>
     </div>
-);
+  );
+};
 
 export default Profile;
