@@ -8,7 +8,7 @@ const TrailerSuggestions = ({ currentVideoId }) => {
   useEffect(() => {
     axios
       .get("/api/trailers/public/cached/latest?limit=15")
-      .then((res) => setTrailers(res.data));
+      .then((res) => setTrailers(res.data.content || res.data));
   }, []);
 
   const filtered = trailers.filter((t) => t.videoId !== currentVideoId);

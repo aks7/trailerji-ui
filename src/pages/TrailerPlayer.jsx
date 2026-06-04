@@ -6,14 +6,19 @@ import TrailerSuggestions from "../components/TrailerSuggestions";
 const TrailerPlayer = () => {
   const { videoId } = useParams();
   const [trailer, setTrailer] = useState(null);
+  const [notFound, setNotFound] = useState(false);
 
   useEffect(() => {
-    axios.get("/api/trailers/public/cached/latest?limit=50").then((res) => {
-      const found = res.data.find((t) => t.videoId === videoId);
-      setTrailer(found);
+    setTrailer(null);
+    setNotFound(false);
+    axios.get(`/api/trailers/public/${videoId}`).then((res) => {
+      setTrailer(res.data);
+    }).catch(() => {
+      setNotFound(true);
     });
   }, [videoId]);
 
+  if (notFound) return <div className="loading">Trailer not found</div>;
   if (!trailer) return <div className="loading">Loading...</div>;
 
   return (
