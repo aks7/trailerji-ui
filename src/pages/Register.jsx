@@ -18,7 +18,15 @@ const Register = () => {
             setSuccess("Registration successful! Redirecting to login...");
             setTimeout(() => navigate("/login"), 1500);
         } catch (err) {
-            setError("Registration failed. Please try a different username.");
+            if (!err.response) {
+                setError("Unable to connect. Please check your internet connection.");
+            } else if (err.response.status === 409) {
+                setError("Username or email already taken.");
+            } else if (err.response.data && err.response.data.message) {
+                setError(err.response.data.message);
+            } else {
+                setError("Registration failed. Please try again later.");
+            }
         }
     };
 

@@ -441,6 +441,56 @@ body {
   color: #aaa;
 }
 
+/* ─── Error Display ─── */
+.error-display {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  padding: 60px 24px;
+  text-align: center;
+  min-height: 300px;
+}
+
+.error-display-icon {
+  color: #777;
+  margin-bottom: 16px;
+  line-height: 1;
+}
+
+.error-display--error .error-display-icon { color: #ff4e4e; }
+.error-display--not-found .error-display-icon { color: #ffa726; }
+.error-display--offline .error-display-icon { color: #aaa; }
+
+.error-display-title {
+  margin: 0 0 8px;
+  font-size: 20px;
+  font-weight: 600;
+  color: #fff;
+}
+
+.error-display-message {
+  margin: 0 0 24px;
+  font-size: 15px;
+  color: #aaa;
+  max-width: 400px;
+  line-height: 1.5;
+}
+
+.error-display-retry {
+  padding: 10px 24px;
+  background: #3ea6ff;
+  color: #0f0f0f;
+  font-size: 14px;
+  font-weight: 600;
+  border: none;
+  border-radius: 6px;
+  cursor: pointer;
+  transition: background 0.15s;
+}
+
+.error-display-retry:hover { background: #65b8ff; }
+
 /* ─── Responsive ─── */
 @media (max-width: 1024px) {
   .watch-page { flex-direction: column; }

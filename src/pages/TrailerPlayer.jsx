@@ -1,25 +1,54 @@
-import React, { useState, useEffect } from "react";
+import React, { useState, useEffect, useCallback } from "react";
 import { useParams } from "react-router-dom";
 import axios from "axios";
 import TrailerSuggestions from "../components/TrailerSuggestions";
+import ErrorDisplay from "../components/ErrorDisplay";
 
 const TrailerPlayer = () => {
   const { videoId } = useParams();
   const [trailer, setTrailer] = useState(null);
-  const [notFound, setNotFound] = useState(false);
+  const [error, setError] = useState(null);
+  const [loading, setLoading] = useState(true);
 
-  useEffect(() => {
+  const loadTrailer = useCallback(() => {
     setTrailer(null);
-    setNotFound(false);
+    setError(null);
+    setLoading(true);
     axios.get(`/api/trailers/public/${videoId}`).then((res) => {
       setTrailer(res.data);
-    }).catch(() => {
-      setNotFound(true);
+    }).catch((err) => {
+      if (err.response && err.response.status === 404) {
+        setError({ type: "not-found", title: "Trailer Not Found", message: "The trailer you're looking for doesn't exist or has been removed." });
+      } else if (err.response && err.response.status >= 500) {
+        setError({ type: "error", title: "Server Error", message: "The trailer service is temporarily unavailable. Please try again later." });
+      } else if (!err.response) {
+        setError({ type: "offline", title: "Connection Error", message: "Could not reach the server. Please check your internet connection." });
+      } else {
+        setError({ type: "error", title: "Something Went Wrong", message: "Could not load this trailer. Please try again." });
+      }
+    }).finally(() => {
+      setLoading(false);
     });
   }, [videoId]);
 
-  if (notFound) return <div className="loading">Trailer not found</div>;
-  if (!trailer) return <div className="loading">Loading...</div>;
+  useEffect(() => {
+    loadTrailer();
+  }, [loadTrailer]);
+
+  if (loading) return <div className="loading">Loading...</div>;
+
+  if (error) {
+    return (
+      <ErrorDisplay
+        type={error.type}
+        title={error.title}
+        message={error.message}
+        onRetry={error.type !== "not-found" ? loadTrailer : undefined}
+      />
+    );
+  }
+
+  if (!trailer) return null;
 
   return (
     <div className="watch-page">

@@ -18,7 +18,13 @@ const Login = () => {
             localStorage.setItem("username", data.username);
             navigate("/");
         } catch (err) {
-            setError("Login failed. Please check your credentials.");
+            if (!err.response) {
+                setError("Unable to connect. Please check your internet connection.");
+            } else if (err.response.status === 401 || err.response.status === 403) {
+                setError("Invalid username or password.");
+            } else {
+                setError("Login failed. Please try again later.");
+            }
         }
     };
 
